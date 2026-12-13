@@ -1,0 +1,43 @@
+---
+import '../styles/site.css';
+
+interface Props { title: string; description?: string; section?: 'docs' }
+const { title, description = 'Run your coding-agent herd: see every agent, what it costs, what it said, and bring it back. For Claude Code, Codex, Gemini CLI, Copilot CLI, opencode and pi.', section } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={new URL('/assets/social-preview.png', Astro.site)}>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/avatar.png" type="image/png">
+<link rel="sitemap" href="/sitemap-index.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="/"><img src="/assets/mark.svg" alt="">Trailboss</a>
+  <nav>
+    <a href="/docs/" aria-current={section === 'docs' ? 'page' : undefined}>[ docs ]</a>
+    <a href="https://github.com/trailboss-ai/trailboss">[ github ]</a>
+  </nav>
+</header>
+<slot />
+<footer>
+  <a href="https://github.com/trailboss-ai/trailboss/blob/main/LICENSE">trailboss · free to use</a>
+  <a href="https://github.com/trailboss-ai">github.com/trailboss-ai</a>
+</footer>
+</div>
+</body>
+</html>

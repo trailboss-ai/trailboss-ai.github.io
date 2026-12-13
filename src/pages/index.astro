@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Trailboss: run your coding-agent herd">
+<main>
+<section class="hero">
+  <h1>Run your coding-agent herd.</h1>
+  <p class="lede">See every agent, what it costs, what it said, and bring it back. Claude Code, Codex, Gemini CLI, Copilot CLI, opencode and pi, in Herdr, tmux or any terminal.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="/docs/user/install/">&gt; install</a>
+    <a class="btn btn-ghost" href="/docs/">docs</a>
+    <a class="btn btn-ghost" href="https://github.com/trailboss-ai/trailboss">github</a>
+  </div>
+  <pre class="cmd"><code><span class="prompt">$</span> trailboss live</code></pre>
+</section>
+
+<figure>
+  <div class="bar"><span><span class="green">●</span> trailboss live   (illustration)</span><span>4 agents · $18.40 today</span></div>
+  <!-- ponytail: made-up rows, not real data; update if live's columns change -->
+  <pre class="live"><code><span class="muted">WHERE   AGENT   STATUS     FOR  NEEDS                    CONTEXT  COST</span>
+w1:p3   claude  <span class="amber">needs you</span>  2m   Run: npm test            41%      $6.12
+w1:p4   codex   <span class="blue">working</span>    9m                            63%      $4.80
+w2:p1   claude  <span class="green">done</span>       1m                            28%      $5.02
+w2:p2   pi      idle       1h                            12%      $2.46</code></pre>
+  <figcaption class="bar"><span><span class="amber">●</span> needs you</span><span><span class="blue">●</span> working</span><span><span class="green">●</span> done</span></figcaption>
+</figure>
+
+<section class="docs" aria-label="Documentation">
+  <a href="/docs/user/getting-started/"><span class="path">/docs/getting-started</span><strong>Getting started</strong><span>Every command, one line each.</span></a>
+  <a href="/docs/user/live/"><span class="path">/docs/live</span><strong>Live agents and resume</strong><span>What's running, what needs you, and bringing it back after a reboot.</span></a>
+  <a href="/docs/user/tasks/"><span class="path">/docs/tasks</span><strong>Tasks</strong><span>A brief, an agent, its own worktree, merged when you accept it.</span></a>
+  <a href="/docs/user/cost/"><span class="path">/docs/cost</span><strong>Cost and plans</strong><span>API-equivalent dollars, against what your plan costs.</span></a>
+  <a href="/docs/user/checkpoints/"><span class="path">/docs/checkpoints</span><strong>Checkpoints</strong><span>A session's folder as a git commit, to go back to.</span></a>
+  <a href="/docs/user/herdr/"><span class="path">/docs/herdr</span><strong>In Herdr</strong><span>A status block, a dashboard and agent-aware panels.</span></a>
+</section>
+
+<p class="status"><span class="amber">RELEASE</span> 0.x, expect changes between releases · <a href="https://github.com/trailboss-ai/trailboss/releases/latest">latest release</a> · <a href="https://github.com/trailboss-ai/trailboss/releases">release notes</a></p>
+</main>
+</Base>
