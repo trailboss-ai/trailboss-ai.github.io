@@ -33,12 +33,6 @@ figure { margin: 0; border: 1px solid var(--line); background: var(--panel); }
 .bar:last-child { border-top: 1px solid var(--line); justify-content: flex-start; gap: 28px; }
 .green { color: var(--green); } .blue { color: var(--blue); } .muted { color: var(--muted); } .amber { color: var(--amber); }
 
-.docs { margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.docs a { display: flex; flex-direction: column; gap: 10px; padding: 26px; background: var(--bg); color: #e2e8f0; text-decoration: none; }
-.docs a:hover { background: var(--panel); color: #e2e8f0; }
-.docs .path { font-size: 12px; color: var(--green); }
-.docs strong { font-size: 18px; }
-.docs span:last-child { font-family: var(--sans); font-size: 15px; line-height: 1.5; color: var(--muted); }
 
 .cmd { margin: 8px 0 0; max-width: 100%; overflow-x: auto; padding: 14px 18px; background: var(--panel); border: 1px solid var(--line); font-size: 14px; color: var(--bright); text-align: left; }
 .cmd .prompt { color: var(--green); user-select: none; }
@@ -49,7 +43,6 @@ footer a { color: var(--faint); text-decoration: none; }
 @media (max-width: 720px) {
   .wrap { padding: 0 20px; }
   .hero { padding-top: 48px; }
-  .docs { grid-template-columns: minmax(0, 1fr); }
 }
 
 header nav a[aria-current="page"] { color: var(--amber); }
@@ -141,3 +134,37 @@ summary::-webkit-details-marker { display: none; }
 .search-close { position: absolute; top: 16px; right: 0; z-index: 1; background: none !important; border: 0 !important; color: var(--muted) !important; font: inherit; cursor: pointer; padding: 6px 10px; }
 .search-close:hover { color: var(--amber) !important; }
 .search .pagefind-ui__form { margin-right: 96px; }
+
+/* The figures: a strip under the hero, and the numbers with their runs. */
+.headline { margin: 40px 0 48px; }
+.strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.strip div { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; background: var(--bg); }
+.strip strong { font-size: 26px; color: var(--green); }
+.strip span { font-family: var(--sans); font-size: 14px; line-height: 1.5; color: var(--muted); }
+.measured { margin: 16px 0 0; font-size: 13px; color: var(--muted); }
+.numbers { margin-top: 56px; }
+.group { margin: 0 0 10px; font-size: 12px; font-weight: 400; letter-spacing: 0.08em; color: var(--green); }
+.group span { color: var(--muted); letter-spacing: 0; }
+.guarantee { margin: 0 0 8px; font-family: var(--sans); font-size: 15px; line-height: 1.5; color: var(--text); }
+.profile { margin: 0 0 12px; font-family: var(--sans); font-size: 14px; line-height: 1.5; color: var(--muted); }
+.runs { margin: 0 0 24px; padding: 0; list-style: none; font-size: 12px; line-height: 1.8; color: var(--faint); }
+.runs span { display: inline-block; min-width: 56px; color: var(--bright); }
+.rows { display: grid; grid-template-columns: 112px minmax(0, 1fr) minmax(0, 1fr); gap: 20px 24px; align-items: stretch; }
+.rows .label { margin: 0; padding-top: 24px; font-size: 12px; font-weight: 400; letter-spacing: 0.08em; color: var(--bright); }
+.cell { display: flex; flex-direction: column; }
+.cell .figures { flex: 1; }
+.figures { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.figures.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.figures div { display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 18px 24px; background: var(--bg); }
+.figures strong { font-size: 26px; color: var(--green); }
+.figures span { font-family: var(--sans); font-size: 15px; line-height: 1.5; color: var(--muted); }
+.figures code { font-family: var(--mono); font-size: 14px; color: var(--text); }
+.figures .spec { font-family: var(--mono); font-style: normal; font-size: 12px; color: var(--faint); }
+@media (max-width: 720px) {
+  .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .strip div { padding: 16px; }
+  .strip strong { font-size: 21px; white-space: nowrap; }
+  .rows, .figures.two { grid-template-columns: minmax(0, 1fr); }
+  .rows { gap: 8px; }
+  .rows .label { padding-top: 20px; }
+}
